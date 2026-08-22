@@ -1,0 +1,101 @@
+// src/lib/github.ts
+
+import { log } from "console";
+import { auth0 } from "./auth0"
+
+async function getManagementToken() {
+  const response = await fetch(`https://${process.env.AUTH0_DOMAIN}/oauth/token`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      client_id: process.env.AUTH0_CLIENT_ID,
+      client_secret: process.env.AUTH0_CLIENT_SECRET,
+      audience: `https://${process.env.AUTH0_DOMAIN}/api/v2/`,
+      grant_type: "client_credentials",
+    }),
+  })
+
+  if (!response.ok) {
+    throw new Error("Failed to get Auth0 Management API token")
+  }
+
+  const data = await response.json()
+
+  return data.access_token
+}
+
+export async function getGithubAccessToken() {
+  // Get currently logged-in Auth0 user
+  const session = await auth0.getSession()
+
+  if (!session?.user) {
+    throw new Error("User is not logged in")
+  }
+
+  const managementToken = await getManagementToken()
+
+  // Get full Auth0 user profile
+  const response = await fetch(
+    `https://${process.env.AUTH0_DOMAIN}/api/v2/users/${encodeURIComponent(session.user.sub)}`,
+    {
+      headers: {
+        Authorization: `Bearer ${managementToken}`,
+      },
+    }
+  )
+
+  if (!response.ok) {
+    throw new Error("Failed to get Auth0 user")
+  }
+
+  const user = await response.json()
+
+  const githubIdentity = user.identities?.find(
+    (identity: any) => identity.provider === "github"
+  )
+
+  if (!githubIdentity?.access_token) {
+    throw new Error("GitHub access token not found")
+  }
+
+  return githubIdentity.access_token;
+}
+
+export async function getGithubUser() {
+  const githubToken = await getGithubAccessToken()
+
+  const response = await fetch(`${process.env.GITHUB_API_URL}/user`, {
+    headers: {
+      Authorization: `Bearer ${githubToken}`,
+      Accept: "application/vnd.github+json",
+    },
+  })
+
+  if (!response.ok) {
+    throw new Error("Failed to fetch GitHub user")
+  }
+  
+  return response.json()
+}
+
+export async function getGithubRepos() {
+  const githubToken = await getGithubAccessToken()
+
+  const response = await fetch(
+    `${process.env.GITHUB_API_URL}/user/repos`,
+    {
+      headers: {
+        Authorization: `Bearer ${githubToken}`,
+        Accept: "application/vnd.github+json",
+      },
+    }
+  )
+
+  if (!response.ok) {
+    throw new Error("Failed to fetch GitHub repositories")
+  }
+
+  return response.json()
+}
