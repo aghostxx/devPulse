@@ -99,3 +99,63 @@ export async function getGithubRepos() {
 
   return response.json()
 }
+
+export async function getGithubContributions() {
+  const githubToken = await getGithubAccessToken()
+
+  const to = new Date()
+  const from = new Date()
+  from.setFullYear(from.getFullYear() - 1)
+
+  const query = `
+    query Contributions($from: DateTime!, $to: DateTime!) {
+      viewer {
+        contributionsCollection(from: $from, to: $to) {
+          contributionCalendar {
+            totalContributions
+            weeks {
+              contributionDays {
+                date
+                contributionCount
+                contributionLevel
+                weekday
+              }
+            }
+          }
+
+          totalCommitContributions
+          totalIssueContributions
+          totalPullRequestContributions
+          totalPullRequestReviewContributions
+        }
+      }
+    }
+  `
+
+  const response = await fetch("https://api.github.com/graphql", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${githubToken}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      query,
+      variables: {
+        from: from.toISOString(),
+        to: to.toISOString(),
+      },
+    }),
+  })
+
+  if (!response.ok) {
+    throw new Error("Failed to fetch GitHub contributions")
+  }
+
+  const result = await response.json()
+
+  if (result.errors?.length) {
+    throw new Error(result.errors[0].message)
+  }
+
+  return result.data.viewer.contributionsCollection
+}

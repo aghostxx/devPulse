@@ -4,6 +4,8 @@ import "./globals.css";
 import { Auth0Provider } from "@auth0/nextjs-auth0/client";
 import Providers from "@/components/Providers";
 import { cn } from "@/lib/utils";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 
 const inter = Inter({subsets:['latin'],variable:'--font-sans'});
 
