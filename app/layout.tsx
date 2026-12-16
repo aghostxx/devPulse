@@ -20,8 +20,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Github Dashboard",
-  description: "A simple dashboard for managing your GitHub repositories.",
+  title: "DevPulse Dashboard",
+  description: "DevPulse is a developer dashboard that aggregates your GitHub and LeetCode activity, providing insights into your coding habits, contributions, and progress over time. Track your repositories, contributions, and coding challenges all in one place.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
