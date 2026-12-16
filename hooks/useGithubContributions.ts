@@ -1,10 +1,17 @@
 import { useQuery } from "@tanstack/react-query"
 
-export function useGithubContributions() {
-  return useQuery({
-    queryKey: ["githubContributions"],
+import type { GithubContributionsData } from "@/lib/activity"
+
+export function useGithubContributions(year?: number) {
+  return useQuery<GithubContributionsData>({
+    queryKey: ["githubContributions", year ?? "rolling"],
     queryFn: async () => {
-      const response = await fetch("/api/github/contributions")
+      const url =
+        typeof year === "number"
+          ? `/api/github/contributions?year=${year}`
+          : "/api/github/contributions"
+
+      const response = await fetch(url)
 
       if (!response.ok) {
         throw new Error("Failed to fetch contributions")

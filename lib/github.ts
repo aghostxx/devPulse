@@ -1,6 +1,5 @@
 // src/lib/github.ts
 
-import { log } from "console";
 import { auth0 } from "./auth0"
 
 async function getManagementToken() {
@@ -53,7 +52,8 @@ export async function getGithubAccessToken() {
   const user = await response.json()
 
   const githubIdentity = user.identities?.find(
-    (identity: any) => identity.provider === "github"
+    (identity: { provider?: string; access_token?: string }) =>
+      identity.provider === "github"
   )
 
   if (!githubIdentity?.access_token) {
@@ -100,17 +100,32 @@ export async function getGithubRepos() {
   return response.json()
 }
 
-export async function getGithubContributions() {
+export async function getGithubContributions(year?: number) {
   const githubToken = await getGithubAccessToken()
 
-  const to = new Date()
-  const from = new Date()
-  from.setFullYear(from.getFullYear() - 1)
+  const now = new Date()
+  const currentYear = now.getUTCFullYear()
+
+  let from: Date
+  let to: Date
+
+  if (typeof year === "number" && Number.isInteger(year)) {
+    from = new Date(Date.UTC(year, 0, 1, 0, 0, 0))
+    to =
+      year >= currentYear
+        ? now
+        : new Date(Date.UTC(year, 11, 31, 23, 59, 59))
+  } else {
+    to = now
+    from = new Date(now)
+    from.setFullYear(from.getFullYear() - 1)
+  }
 
   const query = `
     query Contributions($from: DateTime!, $to: DateTime!) {
       viewer {
         contributionsCollection(from: $from, to: $to) {
+          contributionYears
           contributionCalendar {
             totalContributions
             weeks {

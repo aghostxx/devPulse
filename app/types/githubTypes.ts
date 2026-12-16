@@ -3,7 +3,7 @@ export type GithubRepoType = {
     name: string
     description: string | null
     private: boolean
-    language: string | null
+    language: string
     stargazers_count: number
     forks_count: number
     updated_at: string

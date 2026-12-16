@@ -1,0 +1,32 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model LeetCodeVerification {
+  id                String   @id @default(cuid())
+  auth0UserId       String
+  leetcodeUsername  String
+  tokenHash         String
+  expiresAt         DateTime
+  usedAt            DateTime?
+  createdAt         DateTime @default(now())
+
+  @@index([auth0UserId])
+}
+
+model LeetCodeConnection {
+  id                String   @id @default(cuid())
+  auth0UserId       String   @unique
+  leetcodeUsername  String   @unique
+  verifiedAt        DateTime @default(now())
+}

@@ -30,7 +30,7 @@ import {
 } from "@/components/ui/sidebar"
 
 import { Separator } from "@/components/ui/separator"
-
+import { ConnectLeetCodeDialog } from "@/components/ConnectLeetcodeDialog"
 import { FaGithub } from "react-icons/fa6"
 
 const navigation = [
@@ -41,12 +41,7 @@ const navigation = [
         title: "Overview",
         url: "/dashboard",
         icon: LayoutDashboard,
-      },
-      {
-        title: "Activity",
-        url: "/dashboard/activity",
-        icon: ChartNoAxesCombined,
-      },
+      }
     ],
   },
   {
@@ -96,12 +91,12 @@ export function AppSidebar() {
 
   return (
     <Sidebar collapsible="icon" variant="sidebar">
-      <SidebarHeader className="h-16 justify-center px-4">
+      <SidebarHeader className="h-16 justify-center px-4 group-data-[collapsible=icon]:px-2">
         <Link
           href="/dashboard"
-          className="flex items-center gap-2 font-semibold"
+          className="flex items-center gap-3 font-semibold group-data-[collapsible=icon]:justify-center"
         >
-          <div className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+          <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-foreground text-primary-foreground">
             <Activity className="size-4" />
           </div>
 
@@ -127,12 +122,10 @@ export function AppSidebar() {
                       <SidebarMenuButton
                         isActive={isActive}
                         tooltip={item.title}
+                        render={<Link href={item.url} />}
                       >
-                        <Link href={item.url} 
-                        className="flex items-center gap-2">
-                          <item.icon />
-                          <span>{item.title}</span>
-                        </Link>
+                        <item.icon />
+                        <span>{item.title}</span>
                       </SidebarMenuButton>
                     </SidebarMenuItem>
                   )
@@ -141,6 +134,18 @@ export function AppSidebar() {
             </SidebarGroupContent>
           </SidebarGroup>
         ))}
+
+        <SidebarGroup>
+          <SidebarGroupLabel>Integrations</SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <ConnectLeetCodeDialog />
+              </SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+
       </SidebarContent>
 
         <Separator orientation="horizontal" className="my-2" />
@@ -150,11 +155,10 @@ export function AppSidebar() {
             <SidebarMenuButton
               isActive={pathname === "/dashboard/profile"}
               tooltip="Profile"
+              render={<Link href="/dashboard/profile" />}
             >
-              <Link href="/dashboard/profile" className="flex items-center gap-2">
-                <UserRound />
-                <span>Profile</span>
-              </Link>
+              <UserRound />
+              <span>Profile</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
 
@@ -162,11 +166,10 @@ export function AppSidebar() {
             <SidebarMenuButton
               isActive={pathname === "/dashboard/settings"}
               tooltip="Settings"
+              render={<Link href="/dashboard/settings" />}
             >
-              <Link href="/dashboard/settings" className="flex items-center gap-2">
-                <Settings />
-                <span>Settings</span>
-              </Link>
+              <Settings />
+              <span>Settings</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>

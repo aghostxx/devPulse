@@ -29,7 +29,7 @@ export default function DashboardLayout({
         <header className="flex h-16 shrink-0 items-center justify-between border-b px-4">
             <div className="leftGroup flex items-center gap-2">
           <SidebarTrigger className="-ml-1" />
-          <Separator orientation="vertical" className="mr-2 h-4" />
+          <Separator orientation="vertical" className="-ml-1 h-8" />
 
           <span className="text-sm font-medium">Welcome, {user?.name}</span>
             </div>

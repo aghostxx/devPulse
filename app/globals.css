@@ -25,6 +25,19 @@
   --color-chart-3: var(--chart-3);
   --color-chart-2: var(--chart-2);
   --color-chart-1: var(--chart-1);
+  --color-heatmap-empty: var(--heatmap-empty);
+  --color-heatmap-leetcode-1: var(--heatmap-leetcode-1);
+  --color-heatmap-leetcode-2: var(--heatmap-leetcode-2);
+  --color-heatmap-leetcode-3: var(--heatmap-leetcode-3);
+  --color-heatmap-leetcode-4: var(--heatmap-leetcode-4);
+  --color-heatmap-github-1: var(--heatmap-github-1);
+  --color-heatmap-github-2: var(--heatmap-github-2);
+  --color-heatmap-github-3: var(--heatmap-github-3);
+  --color-heatmap-github-4: var(--heatmap-github-4);
+  --color-heatmap-both-1: var(--heatmap-both-1);
+  --color-heatmap-both-2: var(--heatmap-both-2);
+  --color-heatmap-both-3: var(--heatmap-both-3);
+  --color-heatmap-both-4: var(--heatmap-both-4);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -87,6 +100,19 @@
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
+  --heatmap-empty: oklch(0.945 0 0);
+  --heatmap-leetcode-1: oklch(0.86 0.08 250);
+  --heatmap-leetcode-2: oklch(0.73 0.14 252);
+  --heatmap-leetcode-3: oklch(0.59 0.19 255);
+  --heatmap-leetcode-4: oklch(0.46 0.21 258);
+  --heatmap-github-1: oklch(0.87 0.09 148);
+  --heatmap-github-2: oklch(0.75 0.15 148);
+  --heatmap-github-3: oklch(0.61 0.19 147);
+  --heatmap-github-4: oklch(0.47 0.18 146);
+  --heatmap-both-1: oklch(0.86 0.09 300);
+  --heatmap-both-2: oklch(0.73 0.16 300);
+  --heatmap-both-3: oklch(0.59 0.21 300);
+  --heatmap-both-4: oklch(0.46 0.22 298);
 }
 
 .dark {
@@ -122,6 +148,19 @@
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
+  --heatmap-empty: oklch(0.24 0 0);
+  --heatmap-leetcode-1: oklch(0.36 0.10 255);
+  --heatmap-leetcode-2: oklch(0.48 0.15 255);
+  --heatmap-leetcode-3: oklch(0.60 0.19 253);
+  --heatmap-leetcode-4: oklch(0.72 0.20 250);
+  --heatmap-github-1: oklch(0.36 0.10 147);
+  --heatmap-github-2: oklch(0.48 0.15 147);
+  --heatmap-github-3: oklch(0.61 0.19 147);
+  --heatmap-github-4: oklch(0.73 0.20 146);
+  --heatmap-both-1: oklch(0.36 0.10 300);
+  --heatmap-both-2: oklch(0.48 0.16 300);
+  --heatmap-both-3: oklch(0.60 0.21 300);
+  --heatmap-both-4: oklch(0.72 0.22 298);
 }
 
 @layer base {
