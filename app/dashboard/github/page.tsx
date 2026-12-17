@@ -215,7 +215,7 @@ export default function DashboardClient() {
           </CardContent>
         </Card>
       </div>
-      <div className="search-and-sort flex items-center justify-between w-full max-w-6xl mb-4">
+      <div className="search-and-sort flex flex-col gap-3 md:flex-row md:gap-0 items-center justify-between w-full max-w-6xl mb-4">
         <div className="search flex items-center gap-3">
           <SearchIcon />
           <Input

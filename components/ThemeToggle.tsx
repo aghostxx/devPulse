@@ -16,7 +16,7 @@ export default function ThemeToggle() {
 
     return (
         <Button variant='ghost' size='icon' onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} className='bg-foreground text-background cursor-pointer'>
-            {theme === 'dark' ? <Moon /> : <Sun />}
+            {theme === 'dark' ? <Moon className="size-3 md:size-4"/> : <Sun className="size-3 md:size-4"/>}
         </Button>
     )
 }

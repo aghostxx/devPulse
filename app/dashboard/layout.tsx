@@ -31,7 +31,7 @@ export default function DashboardLayout({
           <SidebarTrigger className="-ml-1" />
           <Separator orientation="vertical" className="-ml-1 h-8" />
 
-          <span className="text-sm font-medium">Welcome, {user?.name}</span>
+          <span className="text-xs md:text-sm font-medium">Welcome, {user?.name}</span>
             </div>
 
             <div className="rightGroup flex items-center gap-2">
