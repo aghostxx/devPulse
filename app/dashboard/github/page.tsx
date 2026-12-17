@@ -22,10 +22,13 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Loader from "@/components/Loader";
 import { FiAlertTriangle } from "react-icons/fi";
 import { SearchIcon, ArrowDownUp } from "lucide-react";
+import { Skeleton } from "@/components/ui/skeleton";
+
+const SIXTY_DAYS_MS = 60 * 24 * 60 * 60 * 1000;
 
 export default function DashboardClient() {
   const userQuery = useGithubUser();
@@ -35,6 +38,7 @@ export default function DashboardClient() {
   const [sortBy, setSortBy] = useState("updated");
   const [searchInput, setSearchInput] = useState("");
   const [debouncedSearchInput, setDebouncedSearchInput] = useState("");
+  const [referenceNow, setReferenceNow] = useState<number>(() => Date.now());
 
   const sortingParams = [
     { value: "stars", label: "Stars" },
@@ -79,8 +83,138 @@ export default function DashboardClient() {
     setFilteredRepos(sortRepos(searchFilteredRepos));
   }, [debouncedSearchInput, reposQuery.data, sortBy]);
 
+  useEffect(() => {
+    if (reposQuery.data) {
+      setReferenceNow(Date.now());
+    }
+  }, [reposQuery.data]);
+
+  const repoStats = useMemo(() => {
+    const repos = reposQuery.data ?? [];
+
+    let publicCount = 0;
+    let privateCount = 0;
+    let originalCount = 0;
+    let forkedCount = 0;
+    let activeCount = 0;
+    let topStarredRepo: GithubRepoType | null = null;
+
+    const cutoffTime = referenceNow - SIXTY_DAYS_MS;
+
+    for (const repo of repos) {
+      if (repo.private) {
+        privateCount += 1;
+      } else {
+        publicCount += 1;
+      }
+
+      if (repo.fork) {
+        forkedCount += 1;
+      } else {
+        originalCount += 1;
+      }
+
+      if (
+        !topStarredRepo ||
+        repo.stargazers_count > topStarredRepo.stargazers_count
+      ) {
+        topStarredRepo = repo;
+      }
+
+      const updatedTime = new Date(repo.updated_at).getTime();
+      if (!Number.isNaN(updatedTime) && updatedTime >= cutoffTime) {
+        activeCount += 1;
+      }
+    }
+
+    return {
+      publicCount,
+      privateCount,
+      originalCount,
+      forkedCount,
+      topStarredRepo,
+      activeCount,
+    };
+  }, [reposQuery.data, referenceNow]);
+
+  if(reposQuery.isLoading) {
+    return (
+      <div className="space-y-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 w-full max-w-6xl">
+        {[1, 2, 3, 4].map((_, idx) => (
+          <Skeleton key={idx} className="h-36 w-full rounded-xl" />
+        ))}
+      </div>
+      <Loader loaderText="Fetching Your GitHub repositories..." />
+      </div>
+    )
+  }
+
   return (
     <main className="min-h-screen bg-background text-foreground flex flex-col items-center justify-start gap-4 px-6 py-8 pt-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 w-full max-w-6xl">
+        <Card className="hover:border-primary/50 transition-colors">
+          <CardHeader className="pb-2">
+            <CardDescription>Public : Private</CardDescription>
+            <CardTitle className="text-2xl font-bold tabular-nums">
+              {repoStats.publicCount} : {repoStats.privateCount}
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="text-xs text-muted-foreground">
+            {repoStats.publicCount} public · {repoStats.privateCount} private
+          </CardContent>
+        </Card>
+
+        <Card className="hover:border-primary/50 transition-colors">
+          <CardHeader className="pb-2">
+            <CardDescription>Original : Forked</CardDescription>
+            <CardTitle className="text-2xl font-bold tabular-nums">
+              {repoStats.originalCount} : {repoStats.forkedCount}
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="text-xs text-muted-foreground">
+            {repoStats.originalCount} original · {repoStats.forkedCount} forked
+          </CardContent>
+        </Card>
+
+        <Card className="hover:border-primary/50 transition-colors">
+          <CardHeader className="pb-2">
+            <CardDescription>Highest Starred Repo</CardDescription>
+            <CardTitle className="text-lg font-bold truncate">
+              {repoStats.topStarredRepo ? repoStats.topStarredRepo.name : "—"}
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="text-xs text-muted-foreground">
+            <span className="text-constructive">
+              {repoStats.topStarredRepo
+                ? repoStats.topStarredRepo.stargazers_count > 1 ? `★ ${repoStats.topStarredRepo.stargazers_count} stars` : `★ ${repoStats.topStarredRepo.stargazers_count} star`
+                : "No repositories"}
+            </span>
+            {repoStats.topStarredRepo && (
+              <a
+                href={repoStats.topStarredRepo.html_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-primary hover:underline font-medium"
+              >
+                Open ↗
+              </a>
+            )}
+          </CardContent>
+        </Card>
+
+        <Card className="hover:border-primary/50 transition-colors">
+          <CardHeader className="pb-2">
+            <CardDescription>Active Repos (60d)</CardDescription>
+            <CardTitle className="text-2xl font-bold tabular-nums">
+              {repoStats.activeCount}
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="text-xs text-muted-foreground">
+            Updated in the last 60 days
+          </CardContent>
+        </Card>
+      </div>
       <div className="search-and-sort flex items-center justify-between w-full max-w-6xl mb-4">
         <div className="search flex items-center gap-3">
           <SearchIcon />
@@ -112,9 +246,7 @@ export default function DashboardClient() {
           </Select>
         </div>
       </div>
-      {reposQuery.isLoading ? (
-        <Loader loaderText="Fetching Your GitHub repositories..." />
-      ) : reposQuery.isError ? (
+      {reposQuery.isError ? (
         <p>Error loading repositories: {reposQuery.error?.message}</p>
       ) : filteredRepos.length > 0 ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 w-full max-w-6xl">

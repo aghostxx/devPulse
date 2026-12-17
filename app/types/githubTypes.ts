@@ -6,6 +6,7 @@ export type GithubRepoType = {
     language: string
     stargazers_count: number
     forks_count: number
+    fork: boolean
     updated_at: string
     created_at: string
     html_url: string
