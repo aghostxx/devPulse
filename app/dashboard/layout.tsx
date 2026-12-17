@@ -25,8 +25,8 @@ export default function DashboardLayout({
     <SidebarProvider>
       <AppSidebar />
 
-      <SidebarInset>
-        <header className="flex h-16 shrink-0 items-center justify-between border-b px-4">
+      <SidebarInset className="relative flex min-h-screen flex-col">
+        <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between border-b bg-background px-4">
             <div className="leftGroup flex items-center gap-2">
           <SidebarTrigger className="-ml-1" />
           <Separator orientation="vertical" className="-ml-1 h-8" />
@@ -46,7 +46,7 @@ export default function DashboardLayout({
           </div>
         </header>
 
-        <main className="flex-1 p-6">{children}</main>
+        <main className="relative flex-1 p-6">{children}</main>
       </SidebarInset>
     </SidebarProvider>
   );

@@ -22,7 +22,13 @@ import {
   useLeetCodeConnection,
 } from "@/hooks/useLeetCodeConnection"
 
-export function ConnectLeetCodeDialog() {
+interface ConnectLeetCodeDialogProps {
+  trigger?: React.ReactElement
+}
+
+export function ConnectLeetCodeDialog({
+  trigger,
+}: ConnectLeetCodeDialogProps = {}) {
   const queryClient = useQueryClient()
   const { data: connection, isLoading: isCheckingConnection } =
     useLeetCodeConnection()
@@ -154,30 +160,41 @@ export function ConnectLeetCodeDialog() {
   }
 
   if (isCheckingConnection) {
-    return (
+    return trigger ? (
+      <Skeleton className="h-8 w-28 rounded-md" />
+    ) : (
       <Skeleton className="h-10 w-full rounded-full group-data-[collapsible=icon]:size-8" />
     )
   }
 
   if (connection?.connected && connection.username) {
-    return <DisconnectLeetCodeDialog username={connection.username} />
+    return (
+      <DisconnectLeetCodeDialog
+        username={connection.username}
+        trigger={trigger}
+      />
+    )
   }
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogTrigger
-        render={
-          <SidebarMenuButton
-            tooltip="Connect LeetCode"
-            className="flex items-center justify-center gap-2 bg-primary hover:bg-primary/90 text-background hover:text-background/90 rounded-full py-5 px-3 cursor-pointer group-data-[collapsible=icon]:gap-0"
-          />
-        }
-      >
-        <Link size={8} />
-        <span className="group-data-[collapsible=icon]:hidden">
-          Connect LeetCode
-        </span>
-      </DialogTrigger>
+      {trigger ? (
+        <DialogTrigger render={trigger} />
+      ) : (
+        <DialogTrigger
+          render={
+            <SidebarMenuButton
+              tooltip="Connect LeetCode"
+              className="flex items-center justify-center gap-2 bg-primary hover:bg-primary/90 text-background hover:text-background/90 rounded-full py-5 px-3 cursor-pointer group-data-[collapsible=icon]:gap-0"
+            />
+          }
+        >
+          <Link size={8} />
+          <span className="group-data-[collapsible=icon]:hidden">
+            Connect LeetCode
+          </span>
+        </DialogTrigger>
+      )}
 
       <DialogContent className="sm:max-w-md">
         <DialogHeader>

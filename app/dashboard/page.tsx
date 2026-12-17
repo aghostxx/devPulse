@@ -125,8 +125,8 @@ export default function DashboardOverview() {
   }
 
   return (
-    <div className="space-y-6">
-      <div className="grid max-w-full grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+    <main className="min-h-screen bg-background text-foreground flex flex-col items-center justify-start gap-4 px-6 py-8 pt-5">
+      <div className="grid w-full max-w-6xl grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {cards.map((card) => (
           <Card
             key={card.title}
@@ -169,6 +169,6 @@ export default function DashboardOverview() {
       </div>
 
       <ActivityHeatmap />
-    </div>
+    </main>
   )
 }

@@ -2,7 +2,7 @@
 
 import { auth0 } from "./auth0"
 
-async function getManagementToken() {
+export async function getManagementToken() {
   const response = await fetch(`https://${process.env.AUTH0_DOMAIN}/oauth/token`, {
     method: "POST",
     headers: {

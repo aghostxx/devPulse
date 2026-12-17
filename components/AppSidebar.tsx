@@ -153,23 +153,12 @@ export function AppSidebar() {
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton
-              isActive={pathname === "/dashboard/profile"}
-              tooltip="Profile"
-              render={<Link href="/dashboard/profile" />}
-            >
-              <UserRound />
-              <span>Profile</span>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-
-          <SidebarMenuItem>
-            <SidebarMenuButton
               isActive={pathname === "/dashboard/settings"}
               tooltip="Settings"
               render={<Link href="/dashboard/settings" />}
             >
               <Settings />
-              <span>Settings</span>
+              <span>Settings &amp; Account</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>

@@ -20,10 +20,12 @@ import { LEETCODE_CONNECTION_QUERY_KEY } from "@/hooks/useLeetCodeConnection"
 
 interface DisconnectLeetCodeDialogProps {
   username: string
+  trigger?: React.ReactElement
 }
 
 export function DisconnectLeetCodeDialog({
   username,
+  trigger,
 }: DisconnectLeetCodeDialogProps) {
   const queryClient = useQueryClient()
   const [open, setOpen] = useState(false)
@@ -82,19 +84,23 @@ export function DisconnectLeetCodeDialog({
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogTrigger
-        render={
-          <SidebarMenuButton
-            tooltip={`LeetCode Connected: (${username})`}
-            className="flex items-center justify-center gap-2 rounded-full border border-border bg-background hover:bg-muted text-foreground py-5 px-3 cursor-pointer group-data-[collapsible=icon]:gap-0"
-          />
-        }
-      >
-        <CheckCircle2 className="text-constructive" />
-        <span className="group-data-[collapsible=icon]:hidden">
-          LeetCode Connected
-        </span>
-      </DialogTrigger>
+      {trigger ? (
+        <DialogTrigger render={trigger} />
+      ) : (
+        <DialogTrigger
+          render={
+            <SidebarMenuButton
+              tooltip={`LeetCode Connected: (${username})`}
+              className="flex items-center justify-center gap-2 rounded-full border border-border bg-background hover:bg-muted text-foreground py-5 px-3 cursor-pointer group-data-[collapsible=icon]:gap-0"
+            />
+          }
+        >
+          <CheckCircle2 className="text-constructive" />
+          <span className="group-data-[collapsible=icon]:hidden">
+            LeetCode Connected
+          </span>
+        </DialogTrigger>
+      )}
 
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
